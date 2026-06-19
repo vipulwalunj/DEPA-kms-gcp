@@ -212,6 +212,60 @@
         }
       }
     },
+    "/unwrapKeyGcp": {
+      "post": {
+        "js_module": "endpoints/keyEndpoint.js",
+        "js_function": "unwrapKeyGcp",
+        "forwarding_required": "sometimes",
+        "redirection_strategy": "none",
+        "authn_policies": ["jwt"],
+        "mode": "readonly",
+        "openapi": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "kid": {
+                      "type": "string"
+                    },
+                    "wrappingKey": {
+                      "type": "string"
+                    },
+                    "wrapped": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Return unwrapped private key (GCP OIDC auth)",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "wrapped": {
+                        "type": "string"
+                      },
+                      "receipt": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["wrapped", "receipt"],
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/unwrapKey": {
       "post": {
         "js_module": "endpoints/keyEndpoint.js",
